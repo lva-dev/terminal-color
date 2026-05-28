@@ -85,7 +85,7 @@ void reset_terminal_foreground_color()
     std::fwrite(ctrl, 1, sizeof(ctrl), stdout);
 }
 
-void set_terminal_foreground_color(TerminalColor color)
+void set_terminal_foreground_color16(TerminalColor color)
 {
     const std::string ctrl = std::format("\033[{}m", terminal_color_to_foreground_color_code(color));
     std::fwrite(ctrl.data(), 1, ctrl.size(), stdout);
